@@ -1,0 +1,101 @@
+<div class="modal-overlay" (mousedown)="onOverlayClick($event)">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>Nuevo Movimiento</h3>
+      <button class="close-btn" (click)="close.emit()">×</button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <!-- Cuenta Origen -->
+      <div class="form-group" [class.has-error]="errors()['accountNumber']">
+        <label>Cuenta Origen *</label>
+        <input type="text"
+               [ngModel]="formData().accountNumber"
+               (ngModelChange)="updateField('accountNumber', $event)"
+               name="accountNumber"
+               placeholder="Número de cuenta"
+               list="accounts-list"
+               class="form-input"
+               autocomplete="off">
+
+        <!-- Datalist para sugerencias de cuentas -->
+        <datalist id="accounts-list">
+          @for (account of accountService.accounts(); track account.accountNumber) {
+            <option [value]="account.accountNumber">
+              {{ account.accountNumber }} - {{ account.customerName }}
+            </option>
+          }
+        </datalist>
+
+        @if (errors()['accountNumber']) {
+          <span class="error">{{ errors()['accountNumber'] }}</span>
+        }
+        <span class="hint">Selecciona o escribe el número de cuenta</span>
+      </div>
+
+      <!-- Tipo de Movimiento -->
+      <div class="form-group">
+        <label>Tipo de Movimiento *</label>
+        <div class="type-options">
+          @for (type of movementTypes; track type.value) {
+            <label class="type-option">
+              <input type="radio"
+                     [value]="type.value"
+                     [ngModel]="formData().movementType"
+                     (ngModelChange)="updateField('movementType', $event)"
+                     name="movementType">
+              <span>{{ type.label }}</span>
+            </label>
+          }
+        </div>
+      </div>
+
+      <!-- Valor -->
+      <div class="form-group" [class.has-error]="errors()['value']">
+        <label>Valor *</label>
+        <div class="value-input-wrapper">
+          <span class="currency">$</span>
+          <input type="number"
+                 [ngModel]="formData().value"
+                 (ngModelChange)="updateField('value', $event)"
+                 name="value"
+                 min="0.01"
+                 step="1000"
+                 placeholder="0.00"
+                 class="form-input">
+        </div>
+        @if (errors()['value']) {
+          <span class="error">{{ errors()['value'] }}</span>
+        }
+      </div>
+
+      <!-- Cuenta Destino (solo visible si el tipo es Crédito) -->
+      @if (formData().movementType === 'Credito') {
+        <div class="form-group" [class.has-error]="errors()['referenceAccountNumber']">
+          <label>Cuenta Destino</label>
+          <input type="text"
+                 [ngModel]="formData().referenceAccountNumber"
+                 (ngModelChange)="updateField('referenceAccountNumber', $event)"
+                 name="referenceAccountNumber"
+                 placeholder="Número de cuenta destino (opcional)"
+                 list="accounts-list"
+                 class="form-input"
+                 autocomplete="off">
+          @if (errors()['referenceAccountNumber']) {
+            <span class="error">{{ errors()['referenceAccountNumber'] }}</span>
+          }
+          <span class="hint">Si es una transferencia, especifica la cuenta destino</span>
+        </div>
+      }
+
+      <div class="form-actions">
+        <button type="button" (click)="close.emit()" class="btn-secondary">
+          Cancelar
+        </button>
+        <button type="submit" [disabled]="!isFormValid()" class="btn-primary">
+          Crear Movimiento
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<div class="table-container">
+  @if (customers().length === 0) {
+    <div class="empty-state">
+      No hay clientes registrados
+    </div>
+  } @else {
+    <table class="customers-table">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Identificación</th>
+          <th>Teléfono</th>
+          <th>Dirección</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (customer of customers(); track customer.clientId) {
+          <tr>
+            <td>{{ customer.name }}</td>
+            <td>{{ customer.identification }}</td>
+            <td>{{ customer.phone }}</td>
+            <td>{{ customer.address }}</td>
+            <td>
+              <span class="status-badge" [class.status-active]="customer.status === 1" [class.status-inactive]="customer.status === 0">
+                {{ customer.status === 1 ? 'Activo' : 'Inactivo' }}
+              </span>
+            </td>
+            <td class="actions">
+              <button class="btn-edit" (click)="edit.emit(customer)">✏️</button>
+              <button class="btn-delete" (click)="delete.emit(customer.clientId)">🗑️</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

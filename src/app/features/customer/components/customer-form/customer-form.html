@@ -1,0 +1,128 @@
+<div class="modal-overlay" (mousedown)="onOverlayClick($event)">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>{{ customerToEdit() ? 'Editar Cliente' : 'Nuevo Cliente' }}</h3>
+      <button class="close-btn" (click)="close.emit()">×</button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <!-- Nombre -->
+      <div class="form-group" [class.has-error]="errors()['name']">
+        <label>Nombre *</label>
+        <input type="text"
+               [ngModel]="formData().name"
+               (ngModelChange)="updateField('name', $event)"
+               name="name">
+        @if (errors()['name']) {
+          <span class="error">{{ errors()['name'] }}</span>
+        }
+      </div>
+
+      <!-- Identificación -->
+      <div class="form-group" [class.has-error]="errors()['identification']">
+        <label>Identificación *</label>
+        <input type="text"
+               [ngModel]="formData().identification"
+               (ngModelChange)="updateField('identification', $event)"
+               name="identification">
+        @if (errors()['identification']) {
+          <span class="error">{{ errors()['identification'] }}</span>
+        }
+      </div>
+
+      <!-- Género -->
+      <div class="form-group">
+        <label>Género *</label>
+        <select [ngModel]="formData().gender"
+                (ngModelChange)="updateField('gender', $event)"
+                name="gender">
+          @for (gender of genders; track gender.value) {
+            <option [value]="gender.value">{{ gender.label }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Edad -->
+      <div class="form-group" [class.has-error]="errors()['age']">
+        <label>Edad *</label>
+        <input type="number"
+               [ngModel]="formData().age"
+               (ngModelChange)="updateField('age', $event)"
+               name="age"
+               min="14"
+               max="150">
+        @if (errors()['age']) {
+          <span class="error">{{ errors()['age'] }}</span>
+        }
+      </div>
+
+      <!-- Contraseña -->
+      <div class="form-group" [class.has-error]="errors()['password']">
+        <label>Contraseña {{ customerToEdit() ? '(opcional)' : '*' }}</label>
+        <input type="password"
+               [ngModel]="formData().password"
+               (ngModelChange)="updateField('password', $event)"
+               name="password"
+               placeholder="Mínimo 8 caracteres">
+        @if (errors()['password']) {
+          <span class="error">{{ errors()['password'] }}</span>
+        }
+        @if (customerToEdit()) {
+          <span class="hint">Dejar en blanco para mantener la contraseña actual</span>
+        }
+      </div>
+
+      <!-- Teléfono -->
+      <div class="form-group" [class.has-error]="errors()['phone']">
+        <label>Teléfono *</label>
+        <input type="tel"
+               [ngModel]="formData().phone"
+               (ngModelChange)="updateField('phone', $event)"
+               name="phone">
+        @if (errors()['phone']) {
+          <span class="error">{{ errors()['phone'] }}</span>
+        }
+      </div>
+
+      <!-- Dirección -->
+      <div class="form-group" [class.has-error]="errors()['address']">
+        <label>Dirección *</label>
+        <textarea [ngModel]="formData().address"
+                  (ngModelChange)="updateField('address', $event)"
+                  name="address"
+                  rows="3"></textarea>
+        @if (errors()['address']) {
+          <span class="error">{{ errors()['address'] }}</span>
+        }
+      </div>
+
+      <!-- Estado - SOLO PARA EDICIÓN -->
+      @if (customerToEdit()) {
+        <div class="form-group">
+          <label>Estado</label>
+          <select [ngModel]="formData().status"
+                  (ngModelChange)="updateField('status', $event)"
+                  name="status">
+            <option [value]="1">Activo</option>
+            <option [value]="0">Inactivo</option>
+          </select>
+        </div>
+      }
+
+      @if (errors()['submit']) {
+        <div class="form-group">
+          <span class="error submit-error">{{ errors()['submit'] }}</span>
+        </div>
+      }
+
+      <div class="form-actions">
+        <button type="button" (click)="close.emit()" class="btn-secondary">
+          Cancelar
+        </button>
+        <button type="submit" [disabled]="!isFormValid()" class="btn-primary">
+          {{ customerToEdit() ? 'Actualizar' : 'Crear' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

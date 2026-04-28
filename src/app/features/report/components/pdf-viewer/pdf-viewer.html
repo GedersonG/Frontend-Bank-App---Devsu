@@ -1,0 +1,25 @@
+<div class="pdf-container">
+  <div class="pdf-toolbar">
+    <span class="filename">{{ filename() }}</span>
+    <div class="actions">
+      <button class="btn-download" (click)="download()">📥 Descargar</button>
+      <button class="btn-fullscreen" (click)="toggleFullscreen()">🖥️ Pantalla completa</button>
+    </div>
+  </div>
+
+  <div class="pdf-content">
+    <iframe [src]="pdfUrl() | safe" class="pdf-iframe"></iframe>
+  </div>
+</div>
+
+@if (showFullscreen()) {
+  <div class="fullscreen-overlay" (click)="closeFullscreen()">
+    <div class="fullscreen-content" (click)="$event.stopPropagation()">
+      <div class="fullscreen-header">
+        <span>{{ filename() }}</span>
+        <button class="close-fullscreen" (click)="closeFullscreen()">×</button>
+      </div>
+      <iframe [src]="pdfUrl() | safe" class="fullscreen-iframe"></iframe>
+    </div>
+  </div>
+}

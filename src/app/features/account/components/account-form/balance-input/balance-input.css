@@ -1,0 +1,47 @@
+.balance-group {
+  margin-bottom: 1rem;
+}
+
+.balance-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.required {
+  color: #dc3545;
+}
+
+.balance-input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.currency {
+  position: absolute;
+  left: 0.75rem;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+.balance-input {
+  width: 100%;
+  padding: 0.5rem 0.5rem 0.5rem 1.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.balance-input:focus {
+  outline: none;
+  border-color: #0d6efd;
+}
+
+.hint {
+  display: block;
+  font-size: 0.7rem;
+  color: #6c757d;
+  margin-top: 0.25rem;
+}

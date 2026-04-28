@@ -1,0 +1,15 @@
+<div class="form-group">
+  <label>Género <span class="required">*</span></label>
+  <div class="gender-options">
+    @for (option of genderOptions; track option.value) {
+      <label class="gender-option">
+        <input type="radio"
+               [value]="option.value"
+               [ngModel]="selectedGender()"
+               (ngModelChange)="onChange($event)"
+               name="gender">
+        <span>{{ option.label }}</span>
+      </label>
+    }
+  </div>
+</div>

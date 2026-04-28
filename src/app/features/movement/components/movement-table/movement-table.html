@@ -1,0 +1,52 @@
+<div class="table-container">
+  @if (movements().length === 0) {
+    <div class="empty-state">
+      No hay movimientos registrados
+    </div>
+  } @else {
+    <table class="movements-table">
+      <thead>
+        <tr>
+          <th>Cuenta Origen</th>
+          <th>Tipo</th>
+          <th>Valor</th>
+          <th>Saldo Resultante</th>
+          <th>Cuenta Destino</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (movement of movements(); track movement.id) {
+          <tr>
+            <td class="account-number">{{ movement.accountNumber }}</td>
+            <td>
+              <span class="movement-type" [class.credito]="movement.movementType === 'Credito'"
+                                         [class.debito]="movement.movementType === 'Debito'">
+                {{ movement.movementType === 'Credito' ? 'Crédito' : 'Débito' }}
+              </span>
+            </td>
+            <td [class.positive]="movement.movementType === 'Credito'"
+                [class.negative]="movement.movementType === 'Debito'">
+              {{ formatMoney(movement.value) }}
+            </td>
+            <td>{{ formatMoney(movement.balance) }}</td>
+            <td class="account-number">
+              {{ movement.referenceAccountNumber || '-' }}
+              <span class="customer-name">{{ movement.referenceCustomerName }}</span>
+            </td>
+            <td>{{ formatDate(movement.movementDate) }}</td>
+            <td class="actions">
+              <button class="btn-reverse"
+                      [disabled]="!canReverse(movement)"
+                      [title]="getReverseTooltip(movement)"
+                      (click)="reverse.emit(movement.id)">
+                ↩️ Reversar
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

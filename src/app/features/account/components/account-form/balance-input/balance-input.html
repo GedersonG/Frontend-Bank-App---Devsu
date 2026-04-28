@@ -1,0 +1,14 @@
+<div class="balance-group">
+  <label>Saldo Inicial <span class="required">*</span></label>
+  <div class="balance-input-wrapper">
+    <span class="currency">$</span>
+    <input type="number"
+           [ngModel]="balance()"
+           (ngModelChange)="onChange($event)"
+           min="0"
+           step="1000"
+           placeholder="0"
+           class="balance-input">
+  </div>
+  <span class="hint">Monto mínimo: $0</span>
+</div>

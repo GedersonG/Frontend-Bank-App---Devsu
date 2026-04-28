@@ -1,0 +1,26 @@
+.type-group {
+  margin-bottom: 1rem;
+}
+
+.type-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.required {
+  color: #dc3545;
+}
+
+.type-options {
+  display: flex;
+  gap: 1rem;
+}
+
+.type-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}

@@ -1,0 +1,11 @@
+node_modules
+.git
+.github
+.vscode
+.angular
+coverage
+*.log
+.env
+.DS_Store
+*.md
+e2e

@@ -1,0 +1,15 @@
+<div class="type-group">
+  <label>Tipo de Cuenta <span class="required">*</span></label>
+  <div class="type-options">
+    @for (type of accountTypes; track type.value) {
+      <label class="type-option">
+        <input type="radio"
+               [value]="type.value"
+               [ngModel]="selectedType()"
+               (ngModelChange)="onChange($event)"
+               name="accountType">
+        <span>{{ type.label }}</span>
+      </label>
+    }
+  </div>
+</div>

@@ -1,0 +1,70 @@
+<div class="movement-container">
+  <div class="header">
+    <h2>Movimientos</h2>
+    <button class="btn-primary" (click)="openForm()">+ Nuevo Movimiento</button>
+  </div>
+
+  <div class="filters-section">
+    <div class="filters-grid">
+      <div class="filter-group">
+        <label>Número de Cuenta</label>
+        <input type="text"
+              placeholder="Buscar por cuenta..."
+              [ngModel]="accountNumberFilter()"
+              (ngModelChange)="accountNumberFilter.set($event); onAccountNumberChange()"
+              class="filter-input">
+      </div>
+
+      <div class="filter-group">
+        <label>Fecha Inicio</label>
+        <input type="date"
+              [ngModel]="startDateDisplay()"
+              (ngModelChange)="onStartDateChange($event)"
+              class="filter-input">
+      </div>
+
+      <div class="filter-group">
+        <label>Fecha Fin</label>
+        <input type="date"
+              [ngModel]="endDateDisplay()"
+              (ngModelChange)="onEndDateChange($event)"
+              class="filter-input">
+      </div>
+
+      @if (dateError()) {
+        <div class="filter-group">
+          <span class="date-error">{{ dateError() }}</span>
+        </div>
+      }
+
+      <div class="filter-actions">
+        <button class="btn-clear" (click)="clearFilters()">Limpiar filtros</button>
+      </div>
+    </div>
+  </div>
+
+  @if (showForm()) {
+    <app-movement-form
+      (close)="closeForm()"
+      (save)="saveMovement($event)" />
+  }
+
+  @if (movementService.loading()) {
+    <div class="loading-overlay">
+      <div class="spinner"></div>
+      <p>Cargando movimientos...</p>
+    </div>
+  }
+
+  <app-movement-table
+    [movements]="movementService.movements()"
+    (reverse)="reverseMovement($event)" />
+
+  <app-pagination
+    [currentPage]="movementService.currentPage()"
+    [totalPages]="movementService.totalPages()"
+    [totalElements]="movementService.totalElements()"
+    [pageSize]="movementService.pageSize()"
+    itemLabel="movimientos"
+    (pageChange)="changePage($event)" />
+</div>

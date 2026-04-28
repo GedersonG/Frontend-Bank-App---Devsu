@@ -1,0 +1,80 @@
+<div class="account-container">
+  <div class="header">
+    <h2>Cuentas</h2>
+    <button class="btn-primary" (click)="openForm()">+ Nueva Cuenta</button>
+  </div>
+
+  <!-- Filtros -->
+  <div class="filters-section">
+    <div class="filters-grid">
+      <div class="filter-group">
+        <label>Número de Cuenta</label>
+        <input type="text"
+               placeholder="Buscar por número..."
+               [ngModel]="accountNumberFilter()"
+               (ngModelChange)="accountNumberFilter.set($event); onFilterChange()"
+               class="filter-input">
+      </div>
+
+      <div class="filter-group">
+        <label>Tipo de Cuenta</label>
+        <select [ngModel]="accountTypeFilter()"
+                (ngModelChange)="accountTypeFilter.set($event); onFilterChange()"
+                class="filter-input">
+          @for (type of accountService.accountTypes; track type.value) {
+            <option [value]="type.value">{{ type.label }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label>Identificación del Cliente</label>
+        <input type="text"
+               placeholder="Buscar por identificación..."
+               [ngModel]="customerIdentificationFilter()"
+               (ngModelChange)="customerIdentificationFilter.set($event); onFilterChange()"
+               class="filter-input">
+      </div>
+
+      <div class="filter-actions">
+        <button class="btn-clear" (click)="clearFilters()">Limpiar filtros</button>
+      </div>
+    </div>
+  </div>
+
+  @if (showForm()) {
+    <app-account-form
+      [accountToEdit]="accountToEdit()"
+      (close)="closeForm()"
+      (save)="saveAccount($event)" />
+  }
+
+  @if (accountService.loading()) {
+    <div class="loading-overlay">
+      <div class="spinner"></div>
+      <p>Cargando cuentas...</p>
+    </div>
+  }
+
+  <app-account-table
+    [accounts]="accountService.accounts()"
+    (edit)="editAccount($event)"
+    (delete)="confirmDelete($event)" />
+
+  <app-pagination
+    [currentPage]="accountService.currentPage()"
+    [totalPages]="accountService.totalPages()"
+    [totalElements]="accountService.totalElements()"
+    [pageSize]="accountService.pageSize()"
+    itemLabel="cuentas"
+    (pageChange)="changePage($event)" />
+
+  @if (showDeleteModal()) {
+    <app-confirm-modal
+      title="Eliminar cuenta"
+      message="¿Estás seguro de eliminar esta cuenta? Esta acción no se puede deshacer."
+      type="danger"
+      (confirm)="deleteAccount()"
+      (cancel)="cancelDelete()" />
+  }
+</div>

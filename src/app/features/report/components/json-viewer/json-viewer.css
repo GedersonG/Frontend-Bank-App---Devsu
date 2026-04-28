@@ -1,0 +1,131 @@
+.json-container {
+  background: #1e1e2e;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.json-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #181825;
+  border-bottom: 1px solid #313244;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  background: #0f3460;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.info {
+  font-size: 0.8rem;
+  color: #cdd6f4;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-copy, .btn-download, .btn-expand {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #313244;
+  border-radius: 4px;
+  background: #313244;
+  color: #cdd6f4;
+  cursor: pointer;
+  font-size: 0.75rem;
+  transition: all 0.2s;
+}
+
+.btn-copy:hover, .btn-download:hover, .btn-expand:hover {
+  background: #45475a;
+}
+
+.json-content {
+  padding: 1rem;
+  max-height: 600px;
+  overflow: auto;
+}
+
+.json-pre {
+  margin: 0;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #cdd6f4;
+}
+
+.json-pre code {
+  display: block;
+}
+
+:host ::ng-deep .json-key {
+  color: #89b4fa;
+}
+
+:host ::ng-deep .json-string {
+  color: #a6e3a1;
+}
+
+:host ::ng-deep .json-number {
+  color: #fab387;
+}
+
+:host ::ng-deep .json-boolean {
+  color: #cba6f7;
+}
+
+:host ::ng-deep .json-null {
+  color: #f38ba8;
+}
+
+.json-collapsed {
+  padding: 1rem;
+}
+
+.collapsed-info {
+  background: #181825;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.collapsed-info ul {
+  margin: 0.5rem 0 0 1.5rem;
+  color: #cdd6f4;
+}
+
+.collapsed-info li {
+  margin: 0.25rem 0;
+}
+
+.btn-expand-collapsed {
+  padding: 0.5rem 1rem;
+  background: #0f3460;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  width: 100%;
+}
+
+.btn-expand-collapsed:hover {
+  background: #e94560;
+}

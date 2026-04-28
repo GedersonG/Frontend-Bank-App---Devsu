@@ -1,0 +1,23 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background-color: #f8f9fa;
+}
+
+.layout {
+  display: flex;
+  margin-top: 60px;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 200px;
+  min-height: calc(100vh - 60px);
+  background-color: #f8f9fa;
+  padding-top: 1.5rem;
+}

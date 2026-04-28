@@ -1,0 +1,111 @@
+.customer-search {
+  margin-bottom: 1rem;
+}
+
+.search-container {
+  position: relative;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #333;
+}
+
+.search-input-wrapper {
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.5rem;
+  padding-right: 2rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #0d6efd;
+}
+
+.clear-btn {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  color: #999;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 100;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.dropdown-item {
+  padding: 0.5rem;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.dropdown-item:hover {
+  background-color: #f8f9fa;
+}
+
+.customer-identification {
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: #333;
+}
+
+.customer-name {
+  font-size: 0.75rem;
+  color: #666;
+}
+
+.dropdown-loading,
+.dropdown-empty {
+  padding: 0.5rem;
+  text-align: center;
+  color: #666;
+  font-size: 0.875rem;
+}
+
+.selected-customer {
+  margin-top: 0.75rem;
+  padding: 0.5rem;
+  background-color: #e8f4fd;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.selected-label {
+  font-weight: 500;
+  color: #0d6efd;
+}
+
+.selected-name {
+  margin-left: 0.5rem;
+  color: #333;
+}
+
+.selected-id {
+  margin-left: 0.5rem;
+  color: #666;
+  font-size: 0.75rem;
+}

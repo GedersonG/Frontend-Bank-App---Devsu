@@ -1,0 +1,77 @@
+<div class="customer-container">
+  <div class="header">
+    <h2>Clientes</h2>
+
+    <button class="btn-primary" (click)="openForm()">
+      + Nuevo Cliente
+    </button>
+  </div>
+
+  <div class="filters-section">
+    <div class="filters-grid">
+      <div class="filter-group">
+        <label>Identificación</label>
+        <input
+          type="text"
+          placeholder="Buscar por identificación..."
+          [ngModel]="identificationFilter()"
+          (ngModelChange)="onIdentificationSearch($event)"
+          (keyup.enter)="onSearchEnter()"
+          class="filter-input">
+      </div>
+
+      <div class="filter-group">
+        <label>Nombre</label>
+        <input
+          type="text"
+          placeholder="Buscar por nombre..."
+          [ngModel]="nameFilter()"
+          (ngModelChange)="onNameSearch($event)"
+          (keyup.enter)="onSearchEnter()"
+          class="filter-input">
+      </div>
+
+      <div class="filter-actions">
+        <button class="btn-clear" (click)="clearFilters()">
+          Limpiar filtros
+        </button>
+      </div>
+    </div>
+  </div>
+
+  @if (showForm()) {
+    <app-customer-form
+      [customerToEdit]="customerToEdit()"
+      (close)="closeForm()"
+      (save)="saveCustomer($event)" />
+  }
+
+  @if (customerService.loading()) {
+    <div class="loading-overlay">
+      <div class="spinner"></div>
+      <p>Cargando clientes...</p>
+    </div>
+  }
+
+  <app-customer-table
+    [customers]="customerService.customers()"
+    (edit)="editCustomer($event)"
+    (delete)="confirmDelete($event)" />
+
+  <app-pagination
+    [currentPage]="customerService.currentPage()"
+    [totalPages]="customerService.totalPages()"
+    [totalElements]="customerService.totalElements()"
+    [pageSize]="customerService.pageSize()"
+    itemLabel="clientes"
+    (pageChange)="changePage($event)" />
+
+  @if (showDeleteModal()) {
+    <app-confirm-modal
+      title="Eliminar cliente"
+      message="¿Estás seguro de que deseas eliminar este cliente? Esta acción no se puede deshacer."
+      type="danger"
+      (confirm)="deleteCustomer()"
+      (cancel)="cancelDelete()" />
+  }
+</div>

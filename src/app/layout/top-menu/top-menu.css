@@ -1,0 +1,46 @@
+.top-menu {
+  background-color: #fff;
+  border-bottom: 1px solid #e9ecef;
+  padding: 0 2rem;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.bank-logo h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #212529;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.user-name {
+  color: #6c757d;
+}
+
+.logout-btn {
+  background: none;
+  border: 1px solid #dee2e6;
+  padding: 0.35rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  color: #6c757d;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: #f8f9fa;
+  border-color: #adb5bd;
+}

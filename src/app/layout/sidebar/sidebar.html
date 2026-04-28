@@ -1,0 +1,13 @@
+<aside class="sidebar">
+  <nav class="nav-menu">
+    @for (item of menuItems; track item.id) {
+      <button
+        class="nav-item"
+        [class.active]="activeView() === item.id"
+        (click)="onSelectItem(item.id)">
+        <span class="icon">{{ item.icon }}</span>
+        <span>{{ item.label }}</span>
+      </button>
+    }
+  </nav>
+</aside>

@@ -1,0 +1,83 @@
+<div class="modal-overlay" (mousedown)="onOverlayClick($event)">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3>{{ accountToEdit() ? 'Editar Cuenta' : 'Nueva Cuenta' }}</h3>
+      <button class="close-btn" (click)="close.emit()">×</button>
+    </div>
+
+    <form (ngSubmit)="onSubmit()">
+      <!-- Número de Cuenta (solo lectura en edición) -->
+      @if (accountToEdit()) {
+        <div class="form-group">
+          <label>Número de Cuenta</label>
+          <input type="text"
+                 [ngModel]="formData().accountNumber"
+                 disabled
+                 name="accountNumber"
+                 class="readonly-input">
+        </div>
+      }
+
+      <!-- Buscador de Clientes (solo en creación) -->
+      @if (!accountToEdit()) {
+        <app-customer-search
+          [selectedCustomer]="selectedCustomer()"
+          (customerSelect)="onCustomerSelected($event)" />
+
+        @if (errors()['clientId']) {
+          <span class="error">{{ errors()['clientId'] }}</span>
+        }
+      }
+
+      <!-- Tipo de Cuenta -->
+      <app-account-type-select
+        [selectedType]="formData().accountType"
+        (typeChange)="onTypeChange($event)" />
+
+      <!-- Saldo -->
+      <app-balance-input
+        [balance]="formData().balance"
+        (balanceChange)="onBalanceChange($event)" />
+
+      @if (errors()['balance']) {
+        <span class="error">{{ errors()['balance'] }}</span>
+      }
+
+      <!-- Límite Diario -->
+      <div class="form-group">
+        <label>Límite Diario</label>
+        <input type="number"
+               [ngModel]="formData().dailyLimit"
+               (ngModelChange)="updateField('dailyLimit', $event)"
+               name="dailyLimit"
+               min="0"
+               step="10000"
+               placeholder="0"
+               class="form-input">
+      </div>
+
+      <!-- Estado (solo en edición) -->
+      @if (accountToEdit()) {
+        <div class="form-group">
+          <label>Estado</label>
+          <select [ngModel]="formData().status"
+                  (ngModelChange)="updateField('status', $event)"
+                  name="status"
+                  class="form-input">
+            <option [value]="1">Activa</option>
+            <option [value]="0">Inactiva</option>
+          </select>
+        </div>
+      }
+
+      <div class="form-actions">
+        <button type="button" (click)="close.emit()" class="btn-secondary">
+          Cancelar
+        </button>
+        <button type="submit" [disabled]="!isFormValid()" class="btn-primary">
+          {{ accountToEdit() ? 'Actualizar' : 'Crear' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

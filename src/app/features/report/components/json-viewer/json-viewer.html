@@ -1,0 +1,35 @@
+<div class="json-container">
+  <div class="json-toolbar">
+    <div class="summary">
+      <span class="badge">JSON Reporte</span>
+      <span class="info">Cliente: {{ data().customerName }} | Cuentas: {{ data().accounts?.length || 0 }}</span>
+    </div>
+    <div class="actions">
+      <button class="btn-copy" (click)="copyToClipboard()">📋 Copiar</button>
+      <button class="btn-download" (click)="download()">📥 Descargar</button>
+      <button class="btn-expand" (click)="toggleExpand()">
+        {{ expanded() ? '➖ Colapsar' : '➕ Expandir' }}
+      </button>
+    </div>
+  </div>
+
+  @if (expanded()) {
+    <div class="json-content">
+      <pre class="json-pre"><code [innerHTML]="highlightedJson()"></code></pre>
+    </div>
+  } @else {
+    <div class="json-collapsed">
+      <div class="collapsed-info">
+        <strong>Resumen:</strong>
+        <ul>
+          <li>Cliente: {{ data().customerName }} ({{ data().customerIdentification }})</li>
+          <li>Período: {{ data().startDate | date:'dd/MM/yyyy' }} - {{ data().endDate | date:'dd/MM/yyyy' }}</li>
+          <li>Total Cuentas: {{ data().accounts?.length || 0 }}</li>
+          <li>Total Débitos: {{ data().grandTotalDebits | currency:'COP':'symbol':'1.0-0' }}</li>
+          <li>Total Créditos: {{ data().grandTotalCredits | currency:'COP':'symbol':'1.0-0' }}</li>
+        </ul>
+      </div>
+      <button class="btn-expand-collapsed" (click)="toggleExpand()">Ver JSON completo</button>
+    </div>
+  }
+</div>

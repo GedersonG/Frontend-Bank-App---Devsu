@@ -1,0 +1,43 @@
+<div class="table-container">
+  @if (accounts().length === 0) {
+    <div class="empty-state">
+      No hay cuentas registradas
+    </div>
+  } @else {
+    <table class="accounts-table">
+      <thead>
+        <tr>
+          <th>Número de Cuenta</th>
+          <th>Tipo</th>
+          <th>Identificación Cliente</th>
+          <th>Saldo</th>
+          <th>Estado</th>
+          <th>Fecha Creación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (account of accounts(); track account.accountNumber || account.accountId || $index) {
+          <tr>
+            <td>{{ account.accountNumber }}</td>
+            <td>{{ account.accountType }}</td>
+            <td>{{ account.customerIdentification }}</td>
+            <td [class.negative-balance]="account.balance < 0">
+              {{ accountService.formatBalance(account.balance) }}
+            </td>
+            <td>
+              <span class="status-badge" [class]="accountService.getStatusClass(account.status)">
+                {{ accountService.getStatusText(account.status) }}
+              </span>
+            </td>
+            <td>{{ account.createdAt | date:'dd/MM/yyyy' }}</td>
+            <td class="actions">
+              <button class="btn-edit" (click)="edit.emit(account)">✏️</button>
+              <button class="btn-delete" (click)="delete.emit(account.accountNumber)">🗑️</button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

@@ -1,0 +1,33 @@
+<div class="form-group" [class.has-error]="error()">
+  <label>
+    {{ label() }}
+    <span class="required">*</span>
+  </label>
+
+  @if (type() === 'textarea') {
+    <textarea [placeholder]="placeholder()"
+              [ngModel]="value()"
+              (ngModelChange)="onChange($event)"
+              [rows]="rows()"></textarea>
+  } @else if (type() === 'password') {
+    <input [type]="type()"
+           [placeholder]="placeholder()"
+           [ngModel]="value()"
+           (ngModelChange)="onChange($event)">
+  } @else {
+    <input [type]="type()"
+           [placeholder]="placeholder()"
+           [ngModel]="value()"
+           (ngModelChange)="onChange($event)"
+           [min]="min()"
+           [max]="max()">
+  }
+
+  @if (error()) {
+    <span class="error-message">{{ error() }}</span>
+  }
+
+  @if (hint() && !error()) {
+    <span class="hint-text">{{ hint() }}</span>
+  }
+</div>

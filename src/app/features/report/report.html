@@ -1,0 +1,106 @@
+<div class="report-container">
+  <div class="header">
+    <h2>Reporte de Estado de Cuenta</h2>
+  </div>
+
+  <div class="filters-section">
+    <div class="filters-grid">
+      <div class="filter-group">
+        <label>Cliente *</label>
+        <div class="search-wrapper">
+          <input type="text"
+            placeholder="Buscar por identificación del cliente"
+            [ngModel]="searchTerm()"
+            (ngModelChange)="onClientSearch($event)"
+            (focus)="showDropdown.set(searchResults().length > 0)"
+            (blur)="onBlur()"
+            class="filter-input"
+            autocomplete="off">
+
+          @if (showDropdown()) {
+            <div class="dropdown">
+              @for (client of searchResults(); track client.clientId) {
+                <div class="dropdown-item" (click)="selectClient(client)">
+                  <div class="client-id">{{ client.identification }}</div>
+                  <div class="client-name">{{ client.name }}</div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+        @if (clientError()) {
+          <span class="error">{{ clientError() }}</span>
+        }
+      </div>
+
+      <div class="filter-group">
+        <label>Fecha Inicio *</label>
+        <input type="date"
+               [ngModel]="startDate()"
+               (ngModelChange)="startDate.set($event); validateDates()"
+               class="filter-input">
+      </div>
+
+      <div class="filter-group">
+        <label>Fecha Fin *</label>
+        <input type="date"
+               [ngModel]="endDate()"
+               (ngModelChange)="endDate.set($event); validateDates()"
+               class="filter-input">
+      </div>
+    </div>
+
+    @if (dateError()) {
+      <div class="date-error">{{ dateError() }}</div>
+    }
+
+    <div class="button-group">
+      <button class="btn-pdf"
+              [disabled]="!canGenerate() || loadingPdf()"
+              (click)="generatePdf()">
+        @if (loadingPdf()) {
+          <span class="spinner-small"></span>
+        } @else {
+          📄
+        }
+        Generar Reporte PDF
+      </button>
+
+      <button class="btn-json"
+              [disabled]="!canGenerate() || loadingJson()"
+              (click)="generateJson()">
+        @if (loadingJson()) {
+          <span class="spinner-small"></span>
+        } @else {
+          📊
+        }
+        Generar Reporte JSON
+      </button>
+
+      @if (pdfData() || jsonData()) {
+        <button class="btn-clear" (click)="clearResults()">
+          Limpiar Resultados
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="results-section">
+    @if (loadingPdf()) {
+      <div class="loading-pdf">
+        <div class="spinner"></div>
+        <p>Generando PDF...</p>
+      </div>
+    }
+
+    @if (pdfData() && !loadingPdf()) {
+      <app-pdf-viewer
+        [pdfData]="pdfData()!"
+        [filename]="pdfFilename()" />
+    }
+
+    @if (jsonData() && !loadingJson()) {
+      <app-json-viewer [data]="jsonData()!" />
+    }
+  </div>
+</div>

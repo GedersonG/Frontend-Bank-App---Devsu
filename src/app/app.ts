@@ -21,16 +21,20 @@ export class App {
   activeView = signal<string>('customers');
 
   constructor() {
-    // Leer la ruta actual al iniciar
-    this.updateActiveViewFromUrl(this.router.url);
+  // Forzar customers al inicio
+  this.activeView.set('customers');
+  this.router.navigate(['/clientes']);
 
-    // Escuchar cambios de ruta
-    this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd)
-    ).subscribe((event: NavigationEnd) => {
-      this.updateActiveViewFromUrl(event.url);
-    });
-  }
+  // Leer la ruta actual al iniciar
+  this.updateActiveViewFromUrl(this.router.url);
+
+  // Escuchar cambios de ruta
+  this.router.events.pipe(
+    filter(event => event instanceof NavigationEnd)
+  ).subscribe((event: NavigationEnd) => {
+    this.updateActiveViewFromUrl(event.url);
+  });
+}
 
   private updateActiveViewFromUrl(url: string): void {
     if (url.includes('/clientes')) {

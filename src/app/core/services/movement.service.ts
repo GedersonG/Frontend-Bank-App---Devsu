@@ -1,4 +1,4 @@
-import { Injectable, signal, inject, effect, untracked } from '@angular/core';
+import { Injectable, signal, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable, of, combineLatest, BehaviorSubject } from 'rxjs';
 import { switchMap, catchError, tap, debounceTime, distinctUntilChanged } from 'rxjs/operators';
@@ -36,11 +36,9 @@ export class MovementService {
   readonly currentPage = this.currentPageSignal.asReadonly();
   readonly pageSize = this.pageSizeSignal.asReadonly();
 
-  // Flag para evitar duplicación
   private isLoading = false;
   private subscription: any;
 
-  // Combinación de filtros
   private filters$ = combineLatest([
     this.accountNumberFilterSubject.pipe(debounceTime(400), distinctUntilChanged()),
     this.startDateSubject.pipe(debounceTime(400), distinctUntilChanged()),
@@ -92,7 +90,6 @@ export class MovementService {
   );
 
   constructor() {
-    // Suscripción única
     this.subscription = this.movements$.subscribe();
   }
 
@@ -116,9 +113,14 @@ export class MovementService {
 
   createMovement(movement: CreateMovementDTO): Observable<Movement> {
     return this.http.post<Movement>(this.apiUrl, movement).pipe(
-      tap(() => {
+      tap((newMovement) => {
         this.errorHandler.showSuccess('Movimiento creado exitosamente');
-        this.refresh();
+        this.movementsSignal.update(current => [newMovement, ...current]);
+        this.totalElementsSignal.update(total => total + 1);
+        const newTotalPages = Math.ceil(this.totalElementsSignal() / this.pageSizeSignal());
+        if (newTotalPages !== this.totalPagesSignal()) {
+          this.totalPagesSignal.set(newTotalPages);
+        }
       }),
       catchError(error => this.errorHandler.handleHttpError(error))
     );
@@ -128,17 +130,13 @@ export class MovementService {
     return this.http.post<void>(`${this.apiUrl}/${movementId}/reversar`, {}).pipe(
       tap(() => {
         this.errorHandler.showSuccess('Movimiento reversado exitosamente');
-        this.refresh();
+        this.accountNumberFilterSubject.next(this.accountNumberFilterSubject.value);
+        this.startDateSubject.next(this.startDateSubject.value);
+        this.endDateSubject.next(this.endDateSubject.value);
+        this.pageSubject.next(this.pageSubject.value);
       }),
       catchError(error => this.errorHandler.handleHttpError(error))
     );
-  }
-
-  private refresh(): void {
-    this.accountNumberFilterSubject.next(this.accountNumberFilterSubject.value);
-    this.startDateSubject.next(this.startDateSubject.value);
-    this.endDateSubject.next(this.endDateSubject.value);
-    this.pageSubject.next(this.pageSubject.value);
   }
 
   canReverse(movement: Movement): boolean {

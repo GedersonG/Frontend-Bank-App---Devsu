@@ -155,6 +155,7 @@ export class CustomerForm {
   }
 
   onSubmit(): void {
+
     const currentData = this.formData();
     const isEdit = this.customerToEdit() !== null;
 

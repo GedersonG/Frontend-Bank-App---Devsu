@@ -24,28 +24,18 @@ export class Movement {
 
   private startDateFilter = signal<string>('');
   private endDateFilter = signal<string>('');
-
-
   private debounceTimer: any;
 
   onStartDateChange(date: string): void {
     this.startDateDisplay.set(date);
-    if (date) {
-      this.startDateFilter.set(`${date}T00:00:00`);
-    } else {
-      this.startDateFilter.set('');
-    }
+    this.startDateFilter.set(date ? `${date}T00:00:00` : '');
     this.validateDates();
     this.triggerFilterChange();
   }
 
   onEndDateChange(date: string): void {
     this.endDateDisplay.set(date);
-    if (date) {
-      this.endDateFilter.set(`${date}T23:59:59`);
-    } else {
-      this.endDateFilter.set('');
-    }
+    this.endDateFilter.set(date ? `${date}T23:59:59` : '');
     this.validateDates();
     this.triggerFilterChange();
   }
@@ -53,17 +43,13 @@ export class Movement {
   validateDates(): void {
     const start = this.startDateFilter();
     const end = this.endDateFilter();
-
-    if (start && end && new Date(end) < new Date(start)) {
-      this.dateError.set('La fecha final no puede ser menor a la fecha inicial');
-    } else {
-      this.dateError.set('');
-    }
+    this.dateError.set(start && end && new Date(end) < new Date(start)
+      ? 'La fecha final no puede ser menor a la fecha inicial'
+      : '');
   }
 
   private triggerFilterChange(): void {
     if (this.dateError()) return;
-
     if (this.debounceTimer) clearTimeout(this.debounceTimer);
     this.debounceTimer = setTimeout(() => {
       this.movementService.updateFilters(
@@ -79,14 +65,14 @@ export class Movement {
   }
 
   clearFilters(): void {
-  this.accountNumberFilter.set('');
-  this.startDateDisplay.set('');
-  this.endDateDisplay.set('');
-  this.startDateFilter.set('');
-  this.endDateFilter.set('');
-  this.dateError.set('');
-  this.movementService.clearFilters();
-}
+    this.accountNumberFilter.set('');
+    this.startDateDisplay.set('');
+    this.endDateDisplay.set('');
+    this.startDateFilter.set('');
+    this.endDateFilter.set('');
+    this.dateError.set('');
+    this.movementService.clearFilters();
+  }
 
   openForm(): void {
     this.showForm.set(true);
@@ -104,7 +90,9 @@ export class Movement {
   }
 
   reverseMovement(movementId: number): void {
-    this.movementService.reverseMovement(movementId).subscribe();
+    this.movementService.reverseMovement(movementId).subscribe({
+      error: (error) => console.error('Error:', error)
+    });
   }
 
   changePage(page: number): void {

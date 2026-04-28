@@ -79,19 +79,20 @@ export class Customer {
     this.customerToEdit.set(null);
   }
 
-  async saveCustomer(customerData: any): Promise<void> {
-    try {
-      if (customerData.clientId) {
-        // Es edición - customerData ya contiene solo los cambios
-        const { clientId, isEdit, original, ...changes } = customerData;
-        await this.customerService.updateCustomer(clientId, changes);
-      } else {
-        // Es creación
-        await this.customerService.createCustomer(customerData);
-      }
-      this.closeForm();
-    } catch (error) {
-      console.error('Error saving customer:', error);
+  saveCustomer(customerData: any): void {
+    if (customerData.clientId) {
+      // Edición
+      const { clientId, isEdit, original, ...changes } = customerData;
+      this.customerService.updateCustomer(clientId, changes).subscribe({
+        next: () => this.closeForm(),
+        error: (error) => console.error('Error:', error)
+      });
+    } else {
+      // Creación
+      this.customerService.createCustomer(customerData).subscribe({
+        next: () => this.closeForm(),
+        error: (error) => console.error('Error:', error)
+      });
     }
   }
 
